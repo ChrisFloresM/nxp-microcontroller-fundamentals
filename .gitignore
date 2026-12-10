@@ -1,0 +1,2 @@
+#Exclude build output
+**/debug/

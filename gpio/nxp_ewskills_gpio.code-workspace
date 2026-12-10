@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"name": "frdm_mcxn236_blank",
+			"path": "../../template_project/frdm_mcxn236_blank"
+		},
+		{
+			"name": "frdm_mcxn236_led_blink",
+			"path": "frdm_mcxn236_led_blink"
+		},
+		{
+			"name": "frdm_mcxn236_button_detection",
+			"path": "frdm_mcxn236_button_detection"
+		}
+	]
+}

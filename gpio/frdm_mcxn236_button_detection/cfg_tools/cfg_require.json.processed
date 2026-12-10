@@ -1,0 +1,17 @@
+{
+  "projects": [{
+    "core": "cm33_core0",
+    "addComponents": [],
+    "device_package": "MCXN236VDF",
+    "addIncludes": [],
+    "projectBoardFolder": "D:/NXP_dev/ew_skills/gpio/frdm_mcxn236_button_detection/frdmmcxn236",
+    "source_generated_cmake_file_path": "D:/NXP_dev/ew_skills/gpio/frdm_mcxn236_button_detection/frdmmcxn236/cfg_tools_generated.cmake",
+    "addFiles": [],
+    "name": "frdm_mcxn236_button_detection",
+    "removeFiles": [],
+    "projectRootPath": "D:/NXP_dev/ew_skills/gpio/frdm_mcxn236_button_detection",
+    "component_edit_prj_file_path": "D:/NXP_dev/ew_skills/gpio/frdm_mcxn236_button_detection/prj.conf",
+    "board": "frdmmcxn236"
+  }],
+  "$schema": "https://mcuxpresso.nxp.com/staticdata/mcux/schema/cfg_require/cfg_require_schema_1.0.json"
+}
