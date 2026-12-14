@@ -17,6 +17,8 @@
  * Included files
  **********************************************************************************************************************/
 #include "fsl_common.h"
+#include "fsl_lpuart.h"
+#include "fsl_clock.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -35,6 +37,15 @@ extern "C" {
 #define SYSTICK0_TIMER_REFERENCE_IRQN SysTick_IRQn
 /* SysTick0 interrupt handler identifier. */
 #define SYSTICK0_TIMER_REFERENCE_IRQHANDLER SysTick_Handler
+/* Definition of peripheral ID */
+#define LP_FLEXCOMM4_PERIPHERAL ((LPUART_Type *) LP_FLEXCOMM4)
+/* Definition of the clock source frequency */
+#define LP_FLEXCOMM4_CLOCK_SOURCE 99937500UL
+
+/***********************************************************************************************************************
+ * Global variables
+ **********************************************************************************************************************/
+extern const lpuart_config_t LP_FLEXCOMM4_config;
 
 /***********************************************************************************************************************
  * Initialization functions

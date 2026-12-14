@@ -879,24 +879,37 @@ called_from_default_init: true
 outputs:
 - {id: CLK_144M_clock.outFreq, value: 144 MHz}
 - {id: CLK_48M_clock.outFreq, value: 48 MHz}
+- {id: FLEXCOMM4_clock.outFreq, value: 100 MHz, locked: true, accuracy: '0.001'}
 - {id: FRO_12M_clock.outFreq, value: 12 MHz}
 - {id: FRO_HF_clock.outFreq, value: 48 MHz}
 - {id: MAIN_clock.outFreq, value: 150 MHz}
 - {id: PLL0_CLK_clock.outFreq, value: 150 MHz}
+- {id: PLL1_CLK_clock.outFreq, value: 399.75/2 MHz}
+- {id: PLL_DIV_clock.outFreq, value: 99.9375 MHz}
 - {id: Slow_clock.outFreq, value: 37.5 MHz}
 - {id: System_clock.outFreq, value: 150 MHz}
 - {id: gdet_clock.outFreq, value: 48 MHz}
+- {id: pll1_clk0_clock.outFreq, value: 99.9375 MHz}
 - {id: trng_clock.outFreq, value: 48 MHz}
 settings:
 - {id: PLL0_Mode, value: Normal}
+- {id: PLL1_Mode, value: Fractional}
 - {id: RunPowerMode, value: OD}
 - {id: SCGMode, value: PLL0}
+- {id: FLEXCOMM4CLKDIV_HALT, value: Enable}
+- {id: PLL1CLK0DIV_HALT, value: Enable}
+- {id: PLLCLKDIV_HALT, value: Enable}
 - {id: SCG.PLL0M_MULT.scale, value: '50', locked: true}
 - {id: SCG.PLL0SRCSEL.sel, value: SCG.FIRC_48M}
 - {id: SCG.PLL0_NDIV.scale, value: '8', locked: true}
+- {id: SCG.PLL1M_MULT.scale, value: '279445504'}
+- {id: SCG.PLL1SRCSEL.sel, value: SCG.FIRC_48M}
 - {id: SCG.SCSSEL.sel, value: SCG.PLL0_CLK}
+- {id: SYSCON.FCCLKSEL4.sel, value: SYSCON.PLL_DIV_CLK}
 - {id: SYSCON.FREQMEREFCLKSEL.sel, value: SYSCON.evtg_out0a}
 - {id: SYSCON.FREQMETARGETCLKSEL.sel, value: SYSCON.evtg_out0a}
+- {id: SYSCON.PLL1CLK0DIV.scale, value: '2'}
+- {id: SYSCON.PLLCLKDIVSEL.sel, value: SYSCON.pll1_clk0}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
 /* clang-format on */
 
@@ -916,6 +929,14 @@ void BOARD_BootClockPLL150M_InitClockModule(clock_module_t module)
         .pllRate = 150000000U
     };
 
+    const pll_setup_t pll1Setup = {
+        .pllctrl = SCG_SPLLCTRL_SOURCE(1U) | SCG_SPLLCTRL_LIMUPOFF_MASK  | SCG_SPLLCTRL_SELI(4U) | SCG_SPLLCTRL_SELP(3U) | SCG_SPLLCTRL_SELR(4U),
+        .pllndiv = SCG_SPLLNDIV_NDIV(1U),
+        .pllpdiv = SCG_SPLLPDIV_PDIV(1U),
+        .pllsscg = {(SCG_SPLLSSCG0_SS_MDIV_LSB(279445504U)),((SCG0->SPLLSSCG1 & ~SCG_SPLLSSCG1_SS_PD_MASK) | SCG_SPLLSSCG1_SS_MDIV_MSB(0U) | (uint32_t)(kSS_MF_512) | (uint32_t)(kSS_MR_K0) | (uint32_t)(kSS_MC_NOC) | SCG_SPLLSSCG1_SEL_SS_MDIV_MASK)},
+        .pllRate = 199875000U
+    };
+
     /*!< Set up the clock sources */
     switch(module) {
         case kClockModule_FIRC:
@@ -930,10 +951,15 @@ void BOARD_BootClockPLL150M_InitClockModule(clock_module_t module)
             CLOCK_SetPLL0Freq(&pll0Setup);                       /*!< Configure PLL0 to the desired values */
             CLOCK_SetPll0MonitorMode(kSCG_Pll0MonitorDisable);            /* Pll0 Monitor is disabled */
             break;
+        case kClockModule_PLL1:
+            /*!< Set up PLL1 */
+            CLOCK_SetPLL1Freq(&pll1Setup);                       /*!< Configure PLL1 to the desired values */
+            CLOCK_SetPll1MonitorMode(kSCG_Pll1MonitorDisable);            /* Pll1 Monitor is disabled */
+            break;
         case kClockModule_PLLClk:
-            CLOCK_AttachClk(kNONE_to_PLLCLKDIV);                 /*!< Switch gr PLLCLKDIV to NONE */
-            CLOCK_HaltClkDiv(kCLOCK_DivPllClk);           /*!< Halt PLLCLKDIV divider */
-            CLOCK_HaltClkDiv(kCLOCK_DivPLL1Clk0);           /*!< Halt PLL1CLK0DIV divider */
+            CLOCK_AttachClk(kPLL1_CLK0_to_PLLCLKDIV);                 /*!< Switch gr PLLCLKDIV to PLL1_CLK0 */
+            CLOCK_SetClkDiv(kCLOCK_DivPllClk, 1U);           /*!< Set PLLCLKDIV divider to value 1 */
+            CLOCK_SetClkDiv(kCLOCK_DivPLL1Clk0, 2U);           /*!< Set PLL1CLK0DIV divider to value 2 */
             CLOCK_HaltClkDiv(kCLOCK_DivPLL1Clk1);           /*!< Halt PLL1CLK1DIV divider */
             break;
         case kClockModule_CLK16K:
@@ -1027,8 +1053,8 @@ void BOARD_BootClockPLL150M_InitClockModule(clock_module_t module)
             CLOCK_HaltClkDiv(kCLOCK_DivFlexcom3Clk);           /*!< Halt FLEXCOMM3CLKDIV divider */
             break;
         case kClockModule_FLEXCOMM4Clk:
-            CLOCK_AttachClk(kNONE_to_FLEXCOMM4);                 /*!< Switch FLEXCOMM4 to NONE */
-            CLOCK_HaltClkDiv(kCLOCK_DivFlexcom4Clk);           /*!< Halt FLEXCOMM4CLKDIV divider */
+            CLOCK_AttachClk(kPLL_DIV_to_FLEXCOMM4);                 /*!< Switch FLEXCOMM4 to PLL_DIV */
+            CLOCK_SetClkDiv(kCLOCK_DivFlexcom4Clk, 1U);           /*!< Set FLEXCOMM4CLKDIV divider to value 1 */
             break;
         case kClockModule_FLEXCOMM5Clk:
             CLOCK_AttachClk(kNONE_to_FLEXCOMM5);                 /*!< Switch FLEXCOMM5 to NONE */
@@ -1118,6 +1144,7 @@ void BOARD_BootClockPLL150M(void)
 
     BOARD_BootClockPLL150M_InitClockModule(kClockModule_SIRC);
     BOARD_BootClockPLL150M_InitClockModule(kClockModule_PLL0);
+    BOARD_BootClockPLL150M_InitClockModule(kClockModule_PLL1);
     BOARD_BootClockPLL150M_InitClockModule(kClockModule_CLK16K);
     BOARD_BootClockPLL150M_InitClockModule(kClockModule_MAIN_CLOCK);
     BOARD_BootClockPLL150M_InitClockModule(kClockModule_SystemClk);

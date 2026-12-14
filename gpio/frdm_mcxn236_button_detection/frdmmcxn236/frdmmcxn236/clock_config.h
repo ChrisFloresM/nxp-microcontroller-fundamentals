@@ -442,7 +442,7 @@ void BOARD_BootClockFROHF144M(void);
 #define BOARD_BOOTCLOCKPLL150M_FLEXCOMM1_CLOCK        0UL            /* Clock consumers of FLEXCOMM1_clock output : LPI2C1, LPSPI1, LPUART1, LP_FLEXCOMM1 */
 #define BOARD_BOOTCLOCKPLL150M_FLEXCOMM2_CLOCK        0UL            /* Clock consumers of FLEXCOMM2_clock output : LPI2C2, LPSPI2, LPUART2, LP_FLEXCOMM2 */
 #define BOARD_BOOTCLOCKPLL150M_FLEXCOMM3_CLOCK        0UL            /* Clock consumers of FLEXCOMM3_clock output : LPI2C3, LPSPI3, LPUART3, LP_FLEXCOMM3 */
-#define BOARD_BOOTCLOCKPLL150M_FLEXCOMM4_CLOCK        0UL            /* Clock consumers of FLEXCOMM4_clock output : LPI2C4, LPSPI4, LPUART4, LP_FLEXCOMM4 */
+#define BOARD_BOOTCLOCKPLL150M_FLEXCOMM4_CLOCK        99937500UL     /* Clock consumers of FLEXCOMM4_clock output : LPI2C4, LPSPI4, LPUART4, LP_FLEXCOMM4 */
 #define BOARD_BOOTCLOCKPLL150M_FLEXCOMM5_CLOCK        0UL            /* Clock consumers of FLEXCOMM5_clock output : LPI2C5, LPSPI5, LPUART5, LP_FLEXCOMM5 */
 #define BOARD_BOOTCLOCKPLL150M_FLEXCOMM6_CLOCK        0UL            /* Clock consumers of FLEXCOMM6_clock output : LPI2C6, LPSPI6, LPUART6, LP_FLEXCOMM6 */
 #define BOARD_BOOTCLOCKPLL150M_FLEXCOMM7_CLOCK        0UL            /* Clock consumers of FLEXCOMM7_clock output : LPI2C7, LPSPI7, LPUART7, LP_FLEXCOMM7 */
@@ -463,8 +463,8 @@ void BOARD_BootClockFROHF144M(void);
 #define BOARD_BOOTCLOCKPLL150M_MICFILFCLK_CLOCK       0UL            /* Clock consumers of MICFILFCLK_clock output : PDM */
 #define BOARD_BOOTCLOCKPLL150M_OSTIMER_CLOCK          0UL            /* Clock consumers of OSTIMER_clock output : OSTIMER0 */
 #define BOARD_BOOTCLOCKPLL150M_PLL0_CLK_CLOCK         150000000UL    /* Clock consumers of PLL0_CLK_clock output : N/A */
-#define BOARD_BOOTCLOCKPLL150M_PLL1_CLK_CLOCK         0UL            /* Clock consumers of PLL1_CLK_clock output : N/A */
-#define BOARD_BOOTCLOCKPLL150M_PLL_DIV_CLOCK          0UL            /* Clock consumers of PLL_DIV_clock output : N/A */
+#define BOARD_BOOTCLOCKPLL150M_PLL1_CLK_CLOCK         199875000UL    /* Clock consumers of PLL1_CLK_clock output : N/A */
+#define BOARD_BOOTCLOCKPLL150M_PLL_DIV_CLOCK          99937500UL     /* Clock consumers of PLL_DIV_clock output : N/A */
 #define BOARD_BOOTCLOCKPLL150M_SAI0_CLOCK             0UL            /* Clock consumers of SAI0_clock output : SAI0 */
 #define BOARD_BOOTCLOCKPLL150M_SAI1_CLOCK             0UL            /* Clock consumers of SAI1_clock output : SAI1 */
 #define BOARD_BOOTCLOCKPLL150M_FIRC_TRIM_CLOCK        0UL            /* Clock consumers of SCG.FIRC_TRIM_clock output : N/A */
@@ -483,7 +483,7 @@ void BOARD_BootClockFROHF144M(void);
 #define BOARD_BOOTCLOCKPLL150M_XTAL32K2_TOWAKE_CLOCK  0UL            /* Clock consumers of XTAL32K2_toWAKE_clock output : N/A */
 #define BOARD_BOOTCLOCKPLL150M_XTAL32K3_TOMAIN_CLOCK  0UL            /* Clock consumers of XTAL32K3_toMAIN_clock output : N/A */
 #define BOARD_BOOTCLOCKPLL150M_GDET_CLOCK             48000000UL     /* Clock consumers of gdet_clock output : GDET0, GDET1 */
-#define BOARD_BOOTCLOCKPLL150M_PLL1_CLK0_CLOCK        0UL            /* Clock consumers of pll1_clk0_clock output : N/A */
+#define BOARD_BOOTCLOCKPLL150M_PLL1_CLK0_CLOCK        99937500UL     /* Clock consumers of pll1_clk0_clock output : N/A */
 #define BOARD_BOOTCLOCKPLL150M_PLL1_CLK1_CLOCK        0UL            /* Clock consumers of pll1_clk1_clock output : N/A */
 #define BOARD_BOOTCLOCKPLL150M_TRNG_CLOCK             48000000UL     /* Clock consumers of trng_clock output : N/A */
 

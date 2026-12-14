@@ -119,12 +119,122 @@ static void SysTick0_init(void) {
 }
 
 /***********************************************************************************************************************
+ * LP_FLEXCOMM4 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'LP_FLEXCOMM4'
+- type: 'lpflexcomm_lpuart'
+- mode: 'polling'
+- custom_name_enabled: 'false'
+- type_id: 'lpflexcomm_lpuart_2.3.0'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'LP_FLEXCOMM4'
+- config_sets:
+  - fsl_lpuart:
+    - lpuartConfig:
+      - timingConfig:
+        - clockSource: 'LPFLEXCOMMFunctionClock'
+        - lpuartSrcClkFreq: 'BOARD_BootClockPLL150M'
+        - baudRateBpsStr: '115200'
+      - parityMode: 'kLPUART_ParityDisabled'
+      - dataBitsCount: 'kLPUART_EightDataBits'
+      - isMsb: 'false'
+      - stopBitCount: 'kLPUART_OneStopBit'
+      - enableMatchAddress1: 'false'
+      - matchAddress1: '0'
+      - enableMatchAddress2: 'false'
+      - matchAddress2: '0'
+      - txFifoWatermark: '0'
+      - rxFifoWatermark: '1'
+      - enableRxRTS: 'false'
+      - rtsDelayValue: '1'
+      - enableTxCTS: 'false'
+      - txCtsSource: 'kLPUART_CtsSourcePin'
+      - txCtsConfig: 'kLPUART_CtsSampleAtStart'
+      - rxIdleType: 'kLPUART_IdleTypeStartBit'
+      - rxIdleConfig: 'kLPUART_IdleCharacter1'
+      - enableSingleWire: 'false'
+      - enableTx: 'true'
+      - enableRx: 'true'
+      - timeoutConfig:
+        - rxExtendedTimeoutValue: '0'
+        - txExtendedTimeoutValue: '0'
+        - rxCounter0:
+          - enableCounter: 'false'
+          - timeoutCondition: 'kLPUART_TimeoutAfterCharacters'
+          - timeoutValue: '0'
+        - rxCounter1:
+          - enableCounter: 'false'
+          - timeoutCondition: 'kLPUART_TimeoutAfterCharacters'
+          - timeoutValue: '0'
+        - txCounter0:
+          - enableCounter: 'false'
+          - timeoutCondition: 'kLPUART_TimeoutAfterCharacters'
+          - timeoutValue: '0'
+        - txCounter1:
+          - enableCounter: 'false'
+          - timeoutCondition: 'kLPUART_TimeoutAfterCharacters'
+          - timeoutValue: '0'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const lpuart_config_t LP_FLEXCOMM4_config = {
+  .baudRate_Bps = 115200UL,
+  .parityMode = kLPUART_ParityDisabled,
+  .dataBitsCount = kLPUART_EightDataBits,
+  .isMsb = false,
+  .stopBitCount = kLPUART_OneStopBit,
+  .txFifoWatermark = 0U,
+  .rxFifoWatermark = 1U,
+  .enableRxRTS = false,
+  .enableTxCTS = false,
+  .txCtsSource = kLPUART_CtsSourcePin,
+  .txCtsConfig = kLPUART_CtsSampleAtStart,
+  .rxIdleType = kLPUART_IdleTypeStartBit,
+  .rxIdleConfig = kLPUART_IdleCharacter1,
+  .enableSingleWire = false,
+  .rtsDelay = 0,
+  .enableTx = true,
+  .enableRx = true,
+  .timeoutConfig = {
+    .rxExtendedTimeoutValue = 0U,
+    .txExtendedTimeoutValue = 0U,
+    .rxCounter0 = {
+      .enableCounter = false,
+      .timeoutCondition = kLPUART_TimeoutAfterCharacters,
+      .timeoutValue = 0U
+    },
+    .rxCounter1 = {
+      .enableCounter = false,
+      .timeoutCondition = kLPUART_TimeoutAfterCharacters,
+      .timeoutValue = 0U
+    },
+    .txCounter0 = {
+      .enableCounter = false,
+      .timeoutCondition = kLPUART_TimeoutAfterCharacters,
+      .timeoutValue = 0U
+    },
+    .txCounter1 = {
+      .enableCounter = false,
+      .timeoutCondition = kLPUART_TimeoutAfterCharacters,
+      .timeoutValue = 0U
+    }
+  }
+};
+
+static void LP_FLEXCOMM4_init(void) {
+  LPUART_Init(LP_FLEXCOMM4_PERIPHERAL, &LP_FLEXCOMM4_config, LP_FLEXCOMM4_CLOCK_SOURCE);
+}
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
 {
   /* Initialize components */
   SysTick0_init();
+  LP_FLEXCOMM4_init();
 }
 
 /***********************************************************************************************************************

@@ -5,6 +5,8 @@
  * SPDX-License-Identifier: BSD-3-Clause
  */
 
+#include "stdio.h"
+
 #include "board.h"
 #include "app.h"
 #include "pin_mux.h"
@@ -16,10 +18,13 @@
 #define TOGGLE_PERIOD 500U
 #define DEBOUNCE_TIME 20U
 
+#define BUFFER_SIZE 25
+
 /*******************************************************************************
  * Prototypes
  ******************************************************************************/
 void button_debounce(void);
+uint8_t get_size(uint8_t * buffer);
 
 /*******************************************************************************
  * Variables
@@ -37,6 +42,8 @@ uint8_t press_event = 0;
  */
 int main(void)
 {
+    char txBuffer[BUFFER_SIZE];
+
     /* Board pin init */
     BOARD_InitHardware();
 
@@ -50,8 +57,24 @@ int main(void)
         {
             GPIO_PortToggle(BOARD_INITPINS_LED_BLUE_GPIO, BOARD_INITPINS_LED_BLUE_GPIO_PIN_MASK);
             press_event = 0;
+            
+            snprintf(txBuffer, sizeof(txBuffer), "Single press detected\r\n");
+            LPUART_WriteBlocking(LP_FLEXCOMM4_PERIPHERAL, (uint8_t*)txBuffer, get_size((uint8_t*)txBuffer));
         }
     }
+
+}
+
+uint8_t get_size(uint8_t * buffer)
+{
+    uint8_t size = 0;
+    while(*buffer)
+    {
+        buffer++;
+        size++;
+    }
+
+    return size;
 }
 
 void SYSTICK0_TIMER_REFERENCE_IRQHANDLER()
@@ -62,7 +85,7 @@ void SYSTICK0_TIMER_REFERENCE_IRQHANDLER()
 void button_debounce()
 {
     static uint8_t last_reading = 1;
-    static uint8_t stable_state = 1;
+    uint8_t stable_state = 1;
 
     volatile uint8_t reading = GPIO_PinRead(BOARD_INITPINS_INPUT_BUTTON_GPIO, BOARD_INITPINS_INPUT_BUTTON_GPIO_PIN);
 
