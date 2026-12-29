@@ -173,6 +173,24 @@ void BOARD_InitBUTTONsPins(void);
 #define BOARD_INITPINS_DEBUG_UART_TX_PIN_MASK (1U << 9U)      /*!<@brief PORT pin mask */
                                                               /* @} */
 
+/*! @name PORT1_12 (coord D2), P1_12/J9[28]
+  @{ */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITPINS_I2C_SDA_PORT PORT1                /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITPINS_I2C_SDA_PIN 12U                   /*!<@brief PORT pin number */
+#define BOARD_INITPINS_I2C_SDA_PIN_MASK (1U << 12U)      /*!<@brief PORT pin mask */
+                                                         /* @} */
+
+/*! @name PORT1_13 (coord D1), P1_13/J9[27]
+  @{ */
+
+/* Symbols to be used with PORT driver */
+#define BOARD_INITPINS_I2C_SCL_PORT PORT1                /*!<@brief PORT peripheral base pointer */
+#define BOARD_INITPINS_I2C_SCL_PIN 13U                   /*!<@brief PORT pin number */
+#define BOARD_INITPINS_I2C_SCL_PIN_MASK (1U << 13U)      /*!<@brief PORT pin mask */
+                                                         /* @} */
+
 /*!
  * @brief Configures pin routing and optionally pin electrical features.
  *

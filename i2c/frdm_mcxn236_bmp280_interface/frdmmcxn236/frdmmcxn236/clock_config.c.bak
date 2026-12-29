@@ -879,6 +879,7 @@ called_from_default_init: true
 outputs:
 - {id: CLK_144M_clock.outFreq, value: 144 MHz}
 - {id: CLK_48M_clock.outFreq, value: 48 MHz}
+- {id: FLEXCOMM4_clock.outFreq, value: 12 MHz}
 - {id: FRO_12M_clock.outFreq, value: 12 MHz}
 - {id: FRO_HF_clock.outFreq, value: 48 MHz}
 - {id: MAIN_clock.outFreq, value: 150 MHz}
@@ -891,10 +892,13 @@ settings:
 - {id: PLL0_Mode, value: Normal}
 - {id: RunPowerMode, value: OD}
 - {id: SCGMode, value: PLL0}
+- {id: FLEXCOMM0CLKDIV_HALT, value: Enable}
+- {id: FLEXCOMM4CLKDIV_HALT, value: Enable}
 - {id: SCG.PLL0M_MULT.scale, value: '50', locked: true}
 - {id: SCG.PLL0SRCSEL.sel, value: SCG.FIRC_48M}
 - {id: SCG.PLL0_NDIV.scale, value: '8', locked: true}
 - {id: SCG.SCSSEL.sel, value: SCG.PLL0_CLK}
+- {id: SYSCON.FCCLKSEL4.sel, value: SCG.FRO_12M}
 - {id: SYSCON.FREQMEREFCLKSEL.sel, value: SYSCON.evtg_out0a}
 - {id: SYSCON.FREQMETARGETCLKSEL.sel, value: SYSCON.evtg_out0a}
  * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
@@ -1012,7 +1016,7 @@ void BOARD_BootClockPLL150M_InitClockModule(clock_module_t module)
             break;
         case kClockModule_FLEXCOMM0Clk:
             CLOCK_AttachClk(kNONE_to_FLEXCOMM0);                 /*!< Switch FLEXCOMM0 to NONE */
-            CLOCK_HaltClkDiv(kCLOCK_DivFlexcom0Clk);           /*!< Halt FLEXCOMM0CLKDIV divider */
+            CLOCK_SetClkDiv(kCLOCK_DivFlexcom0Clk, 1U);           /*!< Set FLEXCOMM0CLKDIV divider to value 1 */
             break;
         case kClockModule_FLEXCOMM1Clk:
             CLOCK_AttachClk(kNONE_to_FLEXCOMM1);                 /*!< Switch FLEXCOMM1 to NONE */
@@ -1027,8 +1031,8 @@ void BOARD_BootClockPLL150M_InitClockModule(clock_module_t module)
             CLOCK_HaltClkDiv(kCLOCK_DivFlexcom3Clk);           /*!< Halt FLEXCOMM3CLKDIV divider */
             break;
         case kClockModule_FLEXCOMM4Clk:
-            CLOCK_AttachClk(kNONE_to_FLEXCOMM4);                 /*!< Switch FLEXCOMM4 to NONE */
-            CLOCK_HaltClkDiv(kCLOCK_DivFlexcom4Clk);           /*!< Halt FLEXCOMM4CLKDIV divider */
+            CLOCK_AttachClk(kFRO12M_to_FLEXCOMM4);                 /*!< Switch FLEXCOMM4 to FRO12M */
+            CLOCK_SetClkDiv(kCLOCK_DivFlexcom4Clk, 1U);           /*!< Set FLEXCOMM4CLKDIV divider to value 1 */
             break;
         case kClockModule_FLEXCOMM5Clk:
             CLOCK_AttachClk(kNONE_to_FLEXCOMM5);                 /*!< Switch FLEXCOMM5 to NONE */

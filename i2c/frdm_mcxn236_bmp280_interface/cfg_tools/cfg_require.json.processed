@@ -1,7 +1,11 @@
 {
   "projects": [{
     "core": "cm33_core0",
-    "addComponents": [],
+    "addComponents": [{
+      "kconfig_id": "driver.lpflexcomm_lpi2c",
+      "manifest_id": "platform.drivers.lpflexcomm_lpi2c",
+      "version": "2.2.10"
+    }],
     "device_package": "MCXN236VDF",
     "addIncludes": [],
     "projectBoardFolder": "D:/NXP_dev/ew_skills/i2c/frdm_mcxn236_bmp280_interface/frdmmcxn236",

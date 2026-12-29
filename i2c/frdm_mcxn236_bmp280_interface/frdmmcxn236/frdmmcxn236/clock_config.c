@@ -879,6 +879,7 @@ called_from_default_init: true
 outputs:
 - {id: CLK_144M_clock.outFreq, value: 144 MHz}
 - {id: CLK_48M_clock.outFreq, value: 48 MHz}
+- {id: FLEXCOMM3_clock.outFreq, value: 12 MHz}
 - {id: FLEXCOMM4_clock.outFreq, value: 12 MHz}
 - {id: FRO_12M_clock.outFreq, value: 12 MHz}
 - {id: FRO_HF_clock.outFreq, value: 48 MHz}
@@ -893,11 +894,13 @@ settings:
 - {id: RunPowerMode, value: OD}
 - {id: SCGMode, value: PLL0}
 - {id: FLEXCOMM0CLKDIV_HALT, value: Enable}
+- {id: FLEXCOMM3CLKDIV_HALT, value: Enable}
 - {id: FLEXCOMM4CLKDIV_HALT, value: Enable}
 - {id: SCG.PLL0M_MULT.scale, value: '50', locked: true}
 - {id: SCG.PLL0SRCSEL.sel, value: SCG.FIRC_48M}
 - {id: SCG.PLL0_NDIV.scale, value: '8', locked: true}
 - {id: SCG.SCSSEL.sel, value: SCG.PLL0_CLK}
+- {id: SYSCON.FCCLKSEL3.sel, value: SCG.FRO_12M}
 - {id: SYSCON.FCCLKSEL4.sel, value: SCG.FRO_12M}
 - {id: SYSCON.FREQMEREFCLKSEL.sel, value: SYSCON.evtg_out0a}
 - {id: SYSCON.FREQMETARGETCLKSEL.sel, value: SYSCON.evtg_out0a}
@@ -1027,8 +1030,8 @@ void BOARD_BootClockPLL150M_InitClockModule(clock_module_t module)
             CLOCK_HaltClkDiv(kCLOCK_DivFlexcom2Clk);           /*!< Halt FLEXCOMM2CLKDIV divider */
             break;
         case kClockModule_FLEXCOMM3Clk:
-            CLOCK_AttachClk(kNONE_to_FLEXCOMM3);                 /*!< Switch FLEXCOMM3 to NONE */
-            CLOCK_HaltClkDiv(kCLOCK_DivFlexcom3Clk);           /*!< Halt FLEXCOMM3CLKDIV divider */
+            CLOCK_AttachClk(kFRO12M_to_FLEXCOMM3);                 /*!< Switch FLEXCOMM3 to FRO12M */
+            CLOCK_SetClkDiv(kCLOCK_DivFlexcom3Clk, 1U);           /*!< Set FLEXCOMM3CLKDIV divider to value 1 */
             break;
         case kClockModule_FLEXCOMM4Clk:
             CLOCK_AttachClk(kFRO12M_to_FLEXCOMM4);                 /*!< Switch FLEXCOMM4 to FRO12M */

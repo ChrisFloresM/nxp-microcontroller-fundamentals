@@ -19,6 +19,7 @@
 #include "fsl_common.h"
 #include "fsl_lpuart.h"
 #include "fsl_clock.h"
+#include "fsl_lpi2c.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -32,11 +33,19 @@ extern "C" {
 #define LP_FLEXCOMM4_PERIPHERAL ((LPUART_Type *) LP_FLEXCOMM4)
 /* Definition of the clock source frequency */
 #define LP_FLEXCOMM4_CLOCK_SOURCE 12000000UL
+/* BOARD_InitPeripherals defines for LP_FLEXCOMM3 */
+/* Definition of peripheral ID */
+#define LP_FLEXCOMM3_PERIPHERAL LPI2C3
+/* Definition of peripheral base address */
+#define LP_FLEXCOMM3_PERIPHERAL_BASE LPI2C3_BASE
+/* Definition of the clock source frequency */
+#define LP_FLEXCOMM3_CLOCK_SOURCE 12000000UL
 
 /***********************************************************************************************************************
  * Global variables
  **********************************************************************************************************************/
 extern const lpuart_config_t LP_FLEXCOMM4_config;
+extern const lpi2c_master_config_t LP_FLEXCOMM3_masterConfig;
 
 /***********************************************************************************************************************
  * Initialization functions
