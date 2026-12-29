@@ -7,6 +7,10 @@
 		{
 			"name": "frdm_mcxn236_button_detection",
 			"path": "frdm_mcxn236_button_detection"
+		},
+		{
+			"name": "frdm_mcxn236_bmp280_interface",
+			"path": "../i2c/frdm_mcxn236_bmp280_interface"
 		}
 	]
 }
